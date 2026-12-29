@@ -91,6 +91,23 @@ describe( "03.02.config.loadtask.spec.js - Testing function 'loadTask' of module
         });
     });
   });
+  [
+    [ "syntax", "module.exports = {\n  build: {\n    src: \"a\"\n    dest: \"b\"\n  }\n};\n", 4 ],
+    [ "throws", "module.exports = function() {\n  return undefined.build;\n};\n",             2 ]
+  ].forEach(([ name, content, line ]) => {
+    it( `should name line ${ line } of ${ name }.js in the stack (#19)`, function () {
+        const file  = path.join( constants.createFolder( "lines", { [ `${ name }.js` ]: content }), `${ name }.js` );
+        const error = constants.getError(() => { loadTask( file, grunt, { }); });
+        expect( error.stack ).to.contain( `${ file }:${ line }` );
+    });
+  });
+  it( "should return an object without a prototype, as some parsers do (#19)", function () {
+      const folder = constants.createFolder( "noprototype", {
+        "alpha.js": "module.exports = () => Object.assign( Object.create( null ), { build: { src: \"a\" }});\n" });
+      const result = loadTask( path.join( folder, "alpha.js" ), grunt, { });
+      expect( Object.getPrototypeOf( result )).to.be( null );
+      expect({ ...result }).to.eql({ build: { src: "a" }});
+  });
   it( "should throw a TypeError for an ES module", function () {
       const folder = constants.createFolder( "esm", { "package.json": "{ \"type\": \"module\" }",
                                                       "alpha.js":     "export default { build: { }};\n" });

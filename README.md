@@ -201,10 +201,12 @@ An error stops the call, before the configuration of Grunt is changed:
 | The folder does not exist or cannot be read | `Cannot read the folder '<path>'` |
 | A file cannot be loaded, or its function throws | `Cannot load the task configuration '<path>'` |
 | A file does not give an object, e.g. because of a missing `return` | `Invalid task configuration '<path>'` |
-| Two files, or a file and `data`, use the same name | `Cannot use the task configuration '<path>'` |
+| Two files, or a file and `data`, use the same name; `package` is always in use, by `package.json` | `Cannot use the task configuration '<path>'` |
 | `package.json` cannot be read | `Cannot load '<path>'` |
 
 An empty folder is no error. If another error is the reason, `cause` holds it.
+Start Grunt with `--verbose` to see the line of a mistake in a JavaScript file:
+the stack that Grunt prints then contains the original error.
 
 ## What This Package Does Not Do
 

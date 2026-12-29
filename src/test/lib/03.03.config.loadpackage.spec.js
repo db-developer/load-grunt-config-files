@@ -34,6 +34,10 @@ describe( "03.03.config.loadpackage.spec.js - Testing function 'loadPackage' of 
   it( "should return an empty object if the folder has no package.json", function () {
       expect( loadPackage( constants.VALID )).to.eql({ });
   });
+  it( "should ignore a byte order mark at the start of package.json (#19)", function () {
+      const folder = constants.createFolder( "bom", { "package.json": "\uFEFF{ \"name\": \"bom\" }" });
+      expect( loadPackage( folder )).to.eql({ package: { name: "bom" }});
+  });
   it( "should throw if package.json is broken, name the file and keep the original error in 'cause'", function () {
       const folder = constants.createFolder( "brokenpackage", { "package.json": "{ \"name\": " });
       expect(() => { loadPackage( folder ); }).to.throwException(( error ) => {

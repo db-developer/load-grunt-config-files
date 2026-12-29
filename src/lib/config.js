@@ -57,7 +57,7 @@ module.exports.findFiles = function findFiles( folder ) {
     names = fs.readdirSync( folder );
   }
   catch ( error ) {
-    throw new Error( `Cannot read the folder '${ folder }' (option 'configPath'): ${ error }`, { cause: error });
+    throw utils.failed( `Cannot read the folder '${ folder }' (option 'configPath')`, error );
   }
   return names.filter(( name ) => ! name.startsWith( "." ) && module.exports.EXTENSIONS.includes( path.extname( name )))
               .sort()
@@ -65,7 +65,8 @@ module.exports.findFiles = function findFiles( folder ) {
 };
 
 /**
- *  Returns the content of package.json, as the property `package`.
+ *  Returns the content of package.json, as the property `package`. A byte
+ *  order mark at its start is ignored, as npm does (#19).
  *
  *  @function module:load-grunt-config-files/config.loadPackage
  *  @param   {string} folder The absolute path of the folder with package.json
@@ -79,10 +80,10 @@ module.exports.loadPackage = function loadPackage( folder ) {
   const file = path.join( folder, "package.json" );
   if ( ! fs.existsSync( file )) { return { }; }
   try {
-    return { package: JSON.parse( fs.readFileSync( file, "utf8" ))};
+    return { package: JSON.parse( fs.readFileSync( file, "utf8" ).replace( /^\uFEFF/, "" ))};
   }
   catch ( error ) {
-    throw new Error( `Cannot load '${ file }': ${ error }`, { cause: error });
+    throw utils.failed( `Cannot load '${ file }'`, error );
   }
 };
 
@@ -110,7 +111,7 @@ module.exports.loadTask = function loadTask( file, grunt, options ) {
     result = ( typeof exported === "function" ) ? exported( grunt, options ) : exported;
   }
   catch ( error ) {
-    throw new Error( `Cannot load the task configuration '${ file }': ${ error }`, { cause: error });
+    throw utils.failed( `Cannot load the task configuration '${ file }'`, error );
   }
   if ( ! utils.isPlainObject( result )) {
         throw new TypeError( `Invalid task configuration '${ file }': expected an object, ` +
@@ -134,9 +135,10 @@ module.exports.loadTask = function loadTask( file, grunt, options ) {
  *  @param   {Object} options.data       The data
  *  @returns {Object}                    The Grunt configuration
  *  @throws  {Error}                     If a file cannot be loaded, or if its
- *                                       name is already in use by another file
- *                                       or by the data. A `TypeError` if
- *                                       `options` is `null` or `undefined`
+ *                                       name is already in use by another
+ *                                       file, by the data or by package.json.
+ *                                       A `TypeError` if `options` is `null`
+ *                                       or `undefined`
  */
 module.exports.createConfig = function createConfig( grunt, options ) {
   const data   = { ...module.exports.loadPackage( process.cwd()), ...options.data };
@@ -145,7 +147,7 @@ module.exports.createConfig = function createConfig( grunt, options ) {
         const { name } = path.parse( file );
         if ( Object.hasOwn( config, name )) {
               throw new Error( `Cannot use the task configuration '${ file }': ` +
-                               `another file or the option 'data' already sets '${ name }'` );
+                               `another file, the option 'data' or package.json already sets '${ name }'` );
         }
         config[ name ] = module.exports.loadTask( file, grunt, data );
   }

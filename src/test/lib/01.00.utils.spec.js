@@ -20,7 +20,7 @@ describe( "01.00.utils.spec.js", function () {
   const utils = require( "../../lib/utils" );
 
   describe( "Testing exports of module 'utils' (#1)", function () {
-    [ "invalid", "isPlainObject" ].forEach(( name ) => {
+    [ "failed", "invalid", "isPlainObject" ].forEach(( name ) => {
       it( `Function '${ name }' should exist`, function () {
           expect( utils[ name ]).not.to.be( undefined  );
           expect( utils[ name ]).not.to.be( null       );

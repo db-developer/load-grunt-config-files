@@ -37,6 +37,16 @@ This file records every change that affects users of the package, including chan
 - The example in the README loads the plugins with `load-grunt-plugin-tasks`
   instead of `load-grunt-tasks` (#15)
 
+### Fixed
+
+- `grunt --verbose` shows the line of a mistake in a `.js` file again; before,
+  only the name of the file was known (#19)
+- Objects without a prototype, as some parsers return them, are accepted as
+  task configurations and as `data` (#19)
+- The message for a file `package.js` names `package.json` as a reason, which
+  already sets this name (#19)
+- A byte order mark at the start of `package.json` is ignored (#19)
+
 ## [1.1.0] - 2026-12-29
 
 ### Added

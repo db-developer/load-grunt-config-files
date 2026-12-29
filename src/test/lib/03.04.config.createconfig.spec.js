@@ -61,6 +61,17 @@ describe( "03.04.config.createconfig.spec.js - Testing function 'createConfig' o
       expect( config ).to.only.have.keys( "a", "package" );
   });
 
+  it( "should accept data without a prototype (#19)", function () {
+      const data = Object.assign( Object.create( null ), { a: 1 });
+      expect( createConfig({ }, { configPath: constants.createFolder( "empty" ), data }).a ).to.be( 1 );
+  });
+  it( "should throw for a task 'package', and name package.json as a reason (#19)", function () {
+      const configPath = constants.createFolder( "package", { "package.json": "{ }" });
+      expect( constants.getError(() => { createConfig({ }, { configPath, data: { }}); }).message )
+            .to.be( `Cannot use the task configuration '${ path.join( configPath, "package.json" )}': ` +
+                    "another file, the option 'data' or package.json already sets 'package'" );
+  });
+
   [
     [ "two files configure the same task",      { configPath: constants.TWICE, data: { }},          "alpha", "alpha.json" ],
     [ "the data has an entry of the same name", { configPath: constants.VALID, data: { beta: 1 }},  "beta",  "beta.cjs"   ]
@@ -68,7 +79,7 @@ describe( "03.04.config.createconfig.spec.js - Testing function 'createConfig' o
     it( `should throw if ${ title }`, function () {
         expect(() => { createConfig({ }, options ); }).to.throwException(( error ) => {
           expect( error.message ).to.be( `Cannot use the task configuration '${ path.join( options.configPath, file )}': ` +
-                                         `another file or the option 'data' already sets '${ name }'` );
+                                         `another file, the option 'data' or package.json already sets '${ name }'` );
         });
     });
   });
