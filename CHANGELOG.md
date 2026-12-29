@@ -30,6 +30,15 @@ This file records every change that affects users of the package, including chan
 
 - No security fixes yet
 
+## [1.3.0] - \<date\>
+
+### Fixed
+
+- A file named `__proto__`, e.g. `__proto__.json`, is an error. Before, its
+  content took effect, but was missing in the returned configuration, and two
+  files with this name did not fail. A run that succeeded by mistake with such
+  a file fails now (#30)
+
 ## [1.2.0] - 2026-12-29
 
 ### Added

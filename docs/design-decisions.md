@@ -302,6 +302,20 @@ can have the same name.
 **Reason:** With a merge, the result depends on the order of the files, and no
 file shows the whole configuration.
 
+### A file named `__proto__` is an error
+
+**Context:** The name of a file becomes a key of the configuration. The key
+`__proto__` creates no entry, but replaces the prototype of the object: Grunt
+uses the content of the file, and the returned configuration does not show it.
+
+**Decision:** A file with this name is an error. All other names are accepted.
+
+**Reason:** An entry of its own with this name does not help: Grunt loses it
+when it copies the configuration, so the file would be ignored without a
+message. `__proto__` is the only property of `Object.prototype` with a setter.
+Files named like the others, e.g. `constructor`, `toString` or
+`__defineGetter__`, become normal entries.
+
 ### Unknown options are named and ignored
 
 **Context:** An option with a typing error, or an option that only
