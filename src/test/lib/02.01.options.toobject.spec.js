@@ -41,4 +41,8 @@ describe( "02.01.options.toobject.spec.js - Testing function 'toObject' of modul
         });
     });
   });
+  it( "should return an object without a prototype (#19)", function () {
+      const value = Object.create( null );
+      expect( toObject( value, "data" )).to.be( value );
+  });
 });

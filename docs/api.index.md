@@ -18,6 +18,7 @@
     * [.toOptions([options])](api.md/options.md#module_load-grunt-config-files/options.toOptions) ⇒ <code>Object</code>
 * [load-grunt-config-files/utils](api.md/utils.md#module_load-grunt-config-files/utils)
     * [.invalid(path, expected, value)](api.md/utils.md#module_load-grunt-config-files/utils.invalid) ⇒ <code>TypeError</code>
+    * [.failed(message, cause)](api.md/utils.md#module_load-grunt-config-files/utils.failed) ⇒ <code>Error</code>
     * [.isPlainObject(value)](api.md/utils.md#module_load-grunt-config-files/utils.isPlainObject) ⇒ <code>boolean</code>
 
 <!-- markdownlint-disable-file -->

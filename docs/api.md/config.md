@@ -53,7 +53,8 @@
 <br><a name="module_load-grunt-config-files/config.loadPackage"></a>
 
 ### load-grunt-config-files/config.loadPackage(folder) ⇒ <code>Object</code>
-> Returns the content of package.json, as the property `package`.
+> Returns the content of package.json, as the property `package`. A byte
+>  order mark at its start is ignored, as npm does (#19).
 
 **Returns**: <code>Object</code> - `{ package: <content> }`, or `{ }` if the folder
                           has no package.json  
@@ -104,9 +105,10 @@
 **Throws**:
 
 - <code>Error</code> If a file cannot be loaded, or if its
-                                      name is already in use by another file
-                                      or by the data. A `TypeError` if
-                                      `options` is `null` or `undefined`
+                                      name is already in use by another
+                                      file, by the data or by package.json.
+                                      A `TypeError` if `options` is `null`
+                                      or `undefined`
 
 
 | Param | Type | Description |

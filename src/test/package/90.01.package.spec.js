@@ -14,12 +14,14 @@
  *    the stage
  *  - the README examples: Gruntfile.js, config/grunt/clean.js,
  *    config/grunt/copy.json and config/grunt/mkdir.yml
- *  - a broken task configuration, with its message
+ *  - a broken task configuration, with its message; the option --verbose of
+ *    Grunt shows the line
  *
  *//*
  *  Issues:
  *  - #1 feat: load the grunt configuration from one file per task
  *  - #7 feat: load task configurations from YAML files
+ *  - #19 fix: errors and inputs when files are loaded
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -55,8 +57,8 @@ const STAGES = {
 };
 
 /** Runs the default task in an empty project, and returns its exit code and its output. */
-function runGrunt( cwd ) {
-  const result = spawnSync( process.execPath, [ "run.js" ], { cwd, encoding: "utf8" });
+function runGrunt( cwd, ...args ) {
+  const result = spawnSync( process.execPath, [ "run.js", ...args ], { cwd, encoding: "utf8" });
   return { status: result.status, output: `${ result.stdout }${ result.stderr }` };
 }
 
@@ -98,6 +100,14 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
         fs.unlinkSync( broken );
         expect( result.status ).not.to.be( 0 );
         expect( result.output ).to.contain( `Cannot load the task configuration '${ broken }': SyntaxError: ` );
+    });
+    it( "The line of a mistake in a task configuration should be shown with --verbose (#19)", function () {
+        const file = path.join( cwd, "config", "grunt", "broken.js" );
+        fs.writeFileSync( file, "module.exports = {\n  build: {\n    src: \"a\"\n    dest: \"b\"\n  }\n};\n" );
+        const result = runGrunt( cwd, "--verbose" );
+        fs.unlinkSync( file );
+        expect( result.status ).not.to.be( 0 );
+        expect( result.output ).to.contain( `${ file }:4\n` );
     });
   });
 }
