@@ -96,7 +96,7 @@ repository, which does not use its own package (see
 Loads the Grunt plugins of this repository. The example of the README uses it
 as well.
 
-### [cson-parser](https://github.com/groupon/cson-parser)
+### [cson-parser](https://www.npmjs.com/package/cson-parser)
 
 Reads the CSON file in the tests of the README example
 [other formats](../README.md#other-formats). The package does not use it.

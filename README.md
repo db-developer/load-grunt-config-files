@@ -149,12 +149,18 @@ extension.
 
 If your Gruntfile calls
 [load-grunt-config](https://www.npmjs.com/package/load-grunt-config) with
-`configPath` and `data` only, and your configurations are `.js`,
-`.json` or YAML files, change the name of the package in the `require` call. Then check two
-things:
+`configPath` and `data` only, and your configurations are `.js`, `.json` or
+YAML files, change the name of the package in the `require` call. Then check
+these points:
 
 - `load-grunt-config` also loads the plugins, this package does not. Call
   `load-grunt-plugin-tasks` or `grunt.loadNpmTasks()` in the Gruntfile.
+- `load-grunt-config` registers the tasks that a file `aliases.*` lists. For
+  this package, it is a file like any other: register these tasks in the
+  Gruntfile with `grunt.registerTask()`, and remove the file.
+- For `load-grunt-config`, a file such as `release-tasks.js` holds the target
+  `release` of several tasks. This package reads one file per task: move each
+  target into the file of its task.
 - Mistakes that were accepted before now fail, see
   [errors](#errors).
 
