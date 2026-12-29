@@ -14,7 +14,7 @@ module.exports = function( grunt ) {
     configPath: path.join( __dirname, "config", "grunt" ),
     data:       { BUILDDIR: "build" }
   });
-  require( "load-grunt-tasks" )( grunt );
+  require( "load-grunt-plugin-tasks" )( grunt );
 
   grunt.registerTask( "default", [ "clean", "mkdir", "copy" ]);
 };

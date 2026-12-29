@@ -8,6 +8,6 @@
     "grunt-contrib-copy": "*",
     "grunt-mkdir": "*",
     "load-grunt-config-files": "*",
-    "load-grunt-tasks": "*"
+    "load-grunt-plugin-tasks": "*"
   }
 }

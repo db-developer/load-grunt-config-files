@@ -30,6 +30,13 @@ This file records every change that affects users of the package, including chan
 
 - No security fixes yet
 
+## [1.1.1] - \<date\>
+
+### Changed
+
+- The example in the README loads the plugins with `load-grunt-plugin-tasks`
+  instead of `load-grunt-tasks` (#15)
+
 ## [1.1.0] - 2026-12-29
 
 ### Added
