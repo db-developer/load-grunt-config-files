@@ -19,8 +19,9 @@ options `configPath` and `data`.
 
 ## Current state
 
-- One function loads the `.js`, `.cjs` and `.json` files of a folder, calls
-  exported functions with Grunt and shared values, and initializes Grunt.
+- One function loads the `.js`, `.cjs`, `.json`, `.yml` and `.yaml` files of a
+  folder, calls exported functions with Grunt and shared values, and
+  initializes Grunt.
 - Invalid options, unreadable files, files without a configuration and names
   that are used twice are errors.
 - The packed package is tested with the current and with the lowest supported
@@ -32,16 +33,27 @@ The README, section [versioning](../README.md#versioning), defines what a
 major, a minor and a patch release may change. Patch releases are not
 planned: they follow when a bug is fixed.
 
-None yet.
+| Version | Kind | Topic | State |
+| --- | --- | --- | --- |
+| 1.1.0 | minor | YAML files | implemented, not released |
 
 <!-- volatile begin: legend of the marks; check it on every update, do not copy it unchanged -->
 
+📦 implemented, waiting for the release
+
 <!-- volatile end -->
+
+### 1.1.0: YAML files
+
+- 📦 **Task configurations can be YAML files.** The extensions `.yml` and
+  `.yaml` are loaded like `.json`. Grunt itself reads them, so the package
+  still has no dependencies
+  ([#7](https://github.com/db-developer/load-grunt-config-files/issues/7)).
 
 ## Known limits
 
-- Task configurations are CommonJS modules or JSON files. ES modules are
-  rejected.
+- Task configurations are CommonJS modules, JSON files or YAML files. ES
+  modules are rejected.
 - The whole folder is loaded on every start of Grunt, also the
   configurations of tasks that do not run.
 - `package.json` is read from the working directory. A Gruntfile that changes
@@ -51,7 +63,12 @@ None yet.
 
 ## Ideas and open questions
 
-None yet.
+- **CSON files.** Doubtful whether this will ever be implemented: neither
+  Node.js nor Grunt can read CSON, and the available parsers would bring
+  dependencies, which this package avoids on purpose. It is considered only
+  if a project asks for it with a feature request. Until then, a `.js` file
+  can read a CSON file, as the README shows in
+  [other formats](../README.md#other-formats).
 
 ## Feedback
 
