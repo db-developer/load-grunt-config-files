@@ -136,15 +136,19 @@ module.exports.loadTask = function loadTask( file, grunt, options ) {
  *  @returns {Object}                    The Grunt configuration
  *  @throws  {Error}                     If a file cannot be loaded, or if its
  *                                       name is already in use by another
- *                                       file, by the data or by package.json.
- *                                       A `TypeError` if `options` is `null`
- *                                       or `undefined`
+ *                                       file, by the data or by package.json,
+ *                                       or is `__proto__` (#30). A `TypeError`
+ *                                       if `options` is `null` or `undefined`
  */
 module.exports.createConfig = function createConfig( grunt, options ) {
   const data   = { ...module.exports.loadPackage( process.cwd()), ...options.data };
   const config = { ...data };
   for ( const file of module.exports.findFiles( options.configPath )) {
         const { name } = path.parse( file );
+        // The only name that creates no entry: it would replace the prototype of `config` (#30).
+        if ( name === "__proto__" ) {
+              throw new Error( `Cannot use the task configuration '${ file }': JavaScript reserves the name '${ name }'` );
+        }
         if ( Object.hasOwn( config, name )) {
               throw new Error( `Cannot use the task configuration '${ file }': ` +
                                `another file, the option 'data' or package.json already sets '${ name }'` );

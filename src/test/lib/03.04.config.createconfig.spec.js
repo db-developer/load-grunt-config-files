@@ -16,6 +16,7 @@
 
 const path      = require( "node:path" );
 const expect    = require( "expect.js" );
+const grunt     = require( "grunt"     );
 const constants = require( "./00.00.constants" );
 const pkg       = require( "../../../package.json" );
 
@@ -82,5 +83,28 @@ describe( "03.04.config.createconfig.spec.js - Testing function 'createConfig' o
                                          `another file, the option 'data' or package.json already sets '${ name }'` );
         });
     });
+  });
+
+  [
+    [ "__proto__.js"   ], [ "__proto__.cjs"  ], [ "__proto__.json" ], [ "__proto__.yml"  ], [ "__proto__.yaml" ],
+    [ "__proto__.js", "__proto__.json" ]
+  ].forEach(( files, index ) => {
+    it( `should throw for ${ files.join( " and " )}, without loading it (#30)`, function () {
+        const content    = Object.fromEntries( files.map(( file ) => [ file, "}: broken" ]));
+        const configPath = constants.createFolder( `proto-${ index }`, content );
+        expect( constants.getError(() => { createConfig( grunt, { configPath, data: { }}); }).message )
+              .to.be( `Cannot use the task configuration '${ path.join( configPath, files[ 0 ])}': ` +
+                      "JavaScript reserves the name '__proto__'" );
+    });
+  });
+  it( "should accept the names of all other properties that every object has (#30)", function () {
+      const names      = Object.getOwnPropertyNames( Object.prototype ).filter(( name ) => name !== "__proto__" );
+      const content    = Object.fromEntries( names.map(( name ) => [ `${ name }.json`, `{ "is": "${ name }" }` ]));
+      const configPath = constants.createFolder( "builtin", content );
+      const config     = createConfig( grunt, { configPath, data: { }});
+      expect( names ).to.contain( "constructor" );
+      expect( Object.keys( config ).sort()).to.eql([ ...names, "package" ].sort());
+      names.forEach(( name ) => { expect( config[ name ]).to.eql({ is: name }); });
+      expect( Object.getPrototypeOf( config )).to.be( Object.prototype );
   });
 });

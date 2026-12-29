@@ -106,9 +106,9 @@
 
 - <code>Error</code> If a file cannot be loaded, or if its
                                       name is already in use by another
-                                      file, by the data or by package.json.
-                                      A `TypeError` if `options` is `null`
-                                      or `undefined`
+                                      file, by the data or by package.json,
+                                      or is `__proto__` (#30). A `TypeError`
+                                      if `options` is `null` or `undefined`
 
 
 | Param | Type | Description |
