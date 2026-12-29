@@ -24,31 +24,21 @@ options `configPath` and `data`.
   initializes Grunt.
 - Invalid options, unreadable files, files without a configuration and names
   that are used twice are errors.
+- A message names the options that the package does not know; they are ignored.
 - The packed package is tested with the current and with the lowest supported
   version of Grunt, including the examples of the README.
 
 ## Planned releases
 
+None yet.
+
 The README, section [versioning](../README.md#versioning), defines what a
 major, a minor and a patch release may change. Patch releases are not
 planned: they follow when a bug is fixed.
 
-| Version | Kind | Topic | State |
-| --- | --- | --- | --- |
-| 1.2.0 | minor | Unknown options | implemented, not released |
-
 <!-- volatile begin: legend of the marks; check it on every update, do not copy it unchanged -->
 
-📦 implemented, waiting for the release
-
 <!-- volatile end -->
-
-### 1.2.0: unknown options
-
-- 📦 **A message names options that the package does not know.** A typing error
-  such as `configpath`, or the option `init` of `load-grunt-config`, no longer
-  goes unnoticed. The options are still ignored, and no call fails because of
-  them ([#26](https://github.com/db-developer/load-grunt-config-files/issues/26)).
 
 ## Known limits
 
