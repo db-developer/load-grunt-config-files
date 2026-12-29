@@ -305,8 +305,8 @@ file shows the whole configuration.
 ### The CI skips the tests if a change cannot affect them
 
 **Context:** `master` requires the check `test (24.x)` for every pull
-request. A full run takes several minutes, also for a typo in `docs/`, and
-it runs again after the merge.
+request. A full run installs all tools and runs all tests, which takes about
+25 seconds, also for a typo in `docs/`, and it runs again after the merge.
 
 **Decision:** The job always runs, and its first step decides whether the
 tests are needed. It skips them only if every changed file is Markdown that
@@ -319,7 +319,7 @@ nothing new. A filter by path in the trigger of the workflow is no
 alternative: the workflow would not start, and the pull request would wait
 for the required check forever.
 
-**Consequences:** A successful run can end after a few seconds; its log says
+**Consequences:** A successful run can end after about 6 seconds; its log says
 `skip the tests: true`. `README.md` always leads to a full run, because
 `src/test/lib/00.04.readme.spec.js` tests its examples. An outdated
 dependency is noticed only by the next full run. The release workflow always

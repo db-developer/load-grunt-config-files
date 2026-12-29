@@ -36,6 +36,8 @@ This file records every change that affects users of the package, including chan
 
 - The example in the README loads the plugins with `load-grunt-plugin-tasks`
   instead of `load-grunt-tasks` (#15)
+- The README, section "Coming from load-grunt-config", names aliases and files
+  for several tasks (#20)
 
 ### Fixed
 
