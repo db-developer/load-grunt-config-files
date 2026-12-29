@@ -30,6 +30,13 @@ This file records every change that affects users of the package, including chan
 
 - No security fixes yet
 
+## [1.2.0] - \<date\>
+
+### Added
+
+- A message names all options that the package does not know, e.g. because of
+  a typing error; they are still ignored (#26)
+
 ## [1.1.1] - 2026-12-29
 
 ### Changed

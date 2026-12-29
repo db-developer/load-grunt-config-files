@@ -30,8 +30,9 @@ default `grunt`) and `data` (values for the configurations).
   `src/test/templates/config/` and `src/test/templates/project/`. The tests of
   the packed package live in `src/test/package/`, the files of their empty
   project in `src/test/templates/package/` (see `test_package` under
-  "Commands"). These files are the examples of the README; the copies of its
-  CSON example are in `src/test/templates/config/cson/`.
+  "Commands"). These files are the examples of the README, except
+  `Gruntfile.unknown.js`; the copies of its CSON example are in
+  `src/test/templates/config/cson/`.
 - The repository does not use itself: its own `Gruntfile.js` loads
   `.config/grunt/` with `load-grunt-config` (see
   [design decisions](docs/design-decisions.md#addendum-decisions-of-this-project)).
@@ -84,11 +85,12 @@ Node.js 24 or later is required.
 
 ## Knowledge Expansion & Persistent Memory
 
-- The package uses only `grunt.initConfig()` and `grunt.file.readYAML()`.
-  Check them in the installed package
-  (`node_modules/grunt/lib/grunt/config.js` and `file.js`) and at
-  `https://gruntjs.com/api/grunt.config` and
-  `https://gruntjs.com/api/grunt.file`.
+- The package uses only `grunt.initConfig()`, `grunt.file.readYAML()` and
+  `grunt.log.writeln()`. Check them in the installed packages
+  (`node_modules/grunt/lib/grunt/config.js` and `file.js`,
+  `node_modules/grunt-legacy-log/index.js`) and at
+  `https://gruntjs.com/api/grunt.config`, `https://gruntjs.com/api/grunt.file`
+  and `https://gruntjs.com/api/grunt.log`.
 
 ## Security & Guardrails
 

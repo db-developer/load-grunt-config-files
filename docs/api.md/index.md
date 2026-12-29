@@ -13,7 +13,8 @@
 ### module.exports(grunt, [opts]) ⇒ <code>Object</code> ⏏
 > Loads the Grunt configuration from a folder with one file per task, and
 >  initializes Grunt with it (`grunt.initConfig`). It does not load any
->  plugins.
+>  plugins. Options that the package does not know are ignored; one message
+>  names all of them (#26).
 
 **Alias:** `module:load-grunt-config-files`
 

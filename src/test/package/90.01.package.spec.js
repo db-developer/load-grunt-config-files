@@ -16,12 +16,14 @@
  *    config/grunt/copy.json and config/grunt/mkdir.yml
  *  - a broken task configuration, with its message; the option --verbose of
  *    Grunt shows the line
+ *  - unknown options, which are named and ignored
  *
  *//*
  *  Issues:
  *  - #1 feat: load the grunt configuration from one file per task
  *  - #7 feat: load task configurations from YAML files
  *  - #19 fix: errors and inputs when files are loaded
+ *  - #26 feat: name unknown options in a message
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -93,6 +95,12 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
         expect( result.output ).to.contain( "Creating \"build/docs\"...OK" );
         expect( fs.readdirSync( path.join( cwd, "build" ))).to.eql([ "docs" ]);
         expect( fs.readdirSync( path.join( cwd, "build", "docs" ))).to.eql([ "consumer.md" ]);
+    });
+    it( "Unknown options should be named and ignored (#26)", function () {
+        const result = runGrunt( cwd, "--gruntfile", "Gruntfile.unknown.js" );
+        expect( result.output ).to.contain( "options that it does not know: 'date', 'init'." );
+        expect( result.output ).to.contain( "loaded: package, clean, copy, mkdir\n" );
+        expect( result.status ).to.be( 0 );
     });
     it( "A broken task configuration should fail and be named", function () {
         fs.writeFileSync( broken, "{" );
