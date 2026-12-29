@@ -14,7 +14,7 @@ apply to all Grunt projects; topics are matched by the name of their heading.
 `load-grunt-config-files` is a package for Gruntfiles, written in CommonJS
 JavaScript. It exports one function, `loadConfigFiles( grunt, options )`,
 which loads a folder with one configuration file per task (`.js`, `.cjs`,
-`.json`) and calls `grunt.initConfig()`. Options: `configPath` (the folder,
+`.json`, `.yml`, `.yaml`) and calls `grunt.initConfig()`. Options: `configPath` (the folder,
 default `grunt`) and `data` (values for the configurations).
 
 - It is published to npm as `load-grunt-config-files`. A Gruntfile calls it
@@ -30,7 +30,8 @@ default `grunt`) and `data` (values for the configurations).
   `src/test/templates/config/` and `src/test/templates/project/`. The tests of
   the packed package live in `src/test/package/`, the files of their empty
   project in `src/test/templates/package/` (see `test_package` under
-  "Commands"). These files are the examples of the README.
+  "Commands"). These files are the examples of the README; the copies of its
+  CSON example are in `src/test/templates/config/cson/`.
 - The repository does not use itself: its own `Gruntfile.js` loads
   `.config/grunt/` with `load-grunt-config` (see
   [design decisions](docs/design-decisions.md#addendum-decisions-of-this-project)).
@@ -83,9 +84,11 @@ Node.js 24 or later is required.
 
 ## Knowledge Expansion & Persistent Memory
 
-- The package uses `grunt.initConfig()` only. Check it in the installed
-  package (`node_modules/grunt/lib/grunt/config.js`) and at
-  `https://gruntjs.com/api/grunt.config`.
+- The package uses only `grunt.initConfig()` and `grunt.file.readYAML()`.
+  Check them in the installed package
+  (`node_modules/grunt/lib/grunt/config.js` and `file.js`) and at
+  `https://gruntjs.com/api/grunt.config` and
+  `https://gruntjs.com/api/grunt.file`.
 
 ## Security & Guardrails
 

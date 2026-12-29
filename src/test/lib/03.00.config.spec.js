@@ -27,8 +27,11 @@ describe( "03.00.config.spec.js", function () {
           expect( config[ name ]).to.be.a(   "function" );
       });
     });
-    it( "Constant 'EXTENSIONS' should list .js, .cjs and .json", function () {
-        expect( config.EXTENSIONS ).to.eql([ ".js", ".cjs", ".json" ]);
+    it( "Constant 'EXTENSIONS' should list .js, .cjs, .json, .yml and .yaml (#7)", function () {
+        expect( config.EXTENSIONS ).to.eql([ ".js", ".cjs", ".json", ".yml", ".yaml" ]);
+    });
+    it( "Constant 'YAML' should list .yml and .yaml (#7)", function () {
+        expect( config.YAML ).to.eql([ ".yml", ".yaml" ]);
     });
   });
 });

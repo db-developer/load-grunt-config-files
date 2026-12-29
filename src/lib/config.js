@@ -28,7 +28,15 @@ const utils     = require( "./utils"   );
  *  @constant module:load-grunt-config-files/config.EXTENSIONS
  *  @type {Array<string>}
  */
-module.exports.EXTENSIONS = [ ".js", ".cjs", ".json" ];
+module.exports.EXTENSIONS = [ ".js", ".cjs", ".json", ".yml", ".yaml" ];
+
+/**
+ *  The extensions of the files that Grunt reads as YAML.
+ *
+ *  @constant module:load-grunt-config-files/config.YAML
+ *  @type {Array<string>}
+ */
+module.exports.YAML = [ ".yml", ".yaml" ];
 
 /**
  *  Returns the files with the task configurations. Subfolders, hidden files
@@ -80,11 +88,14 @@ module.exports.loadPackage = function loadPackage( folder ) {
 
 /**
  *  Loads one task configuration. If the file exports a function, it is called
- *  with `grunt` and `options`, and its result is the configuration.
+ *  with `grunt` and `options`, and its result is the configuration. Grunt
+ *  reads YAML files (`grunt.file.readYAML`), so the package needs no parser of
+ *  its own (#7).
  *
  *  @function module:load-grunt-config-files/config.loadTask
  *  @param   {string} file    The absolute path of the file
- *  @param   {grunt}  grunt   The Grunt runtime instance; passed on unchanged
+ *  @param   {grunt}  grunt   The Grunt runtime instance; passed on unchanged,
+ *                            and needed for YAML files
  *  @param   {Object} options The data and package.json; passed on unchanged
  *  @returns {Object}         The configuration of the task
  *  @throws  {Error}          If the file cannot be loaded or its function
@@ -94,7 +105,8 @@ module.exports.loadPackage = function loadPackage( folder ) {
 module.exports.loadTask = function loadTask( file, grunt, options ) {
   let result;
   try {
-    const exported = require( file );
+    const isYAML   = module.exports.YAML.includes( path.extname( file ));
+    const exported = isYAML ? grunt.file.readYAML( file ) : require( file );
     result = ( typeof exported === "function" ) ? exported( grunt, options ) : exported;
   }
   catch ( error ) {

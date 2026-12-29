@@ -10,6 +10,7 @@
 
 * [load-grunt-config-files/config](#module_load-grunt-config-files/config)
     * [.EXTENSIONS](#module_load-grunt-config-files/config.EXTENSIONS) : <code>Array.&lt;string&gt;</code>
+    * [.YAML](#module_load-grunt-config-files/config.YAML) : <code>Array.&lt;string&gt;</code>
     * [.findFiles(folder)](#module_load-grunt-config-files/config.findFiles) ⇒ <code>Array.&lt;string&gt;</code>
     * [.loadPackage(folder)](#module_load-grunt-config-files/config.loadPackage) ⇒ <code>Object</code>
     * [.loadTask(file, grunt, options)](#module_load-grunt-config-files/config.loadTask) ⇒ <code>Object</code>
@@ -20,6 +21,12 @@
 
 ### load-grunt-config-files/config.EXTENSIONS : <code>Array.&lt;string&gt;</code>
 > The extensions of the files that are loaded.
+
+
+<br><a name="module_load-grunt-config-files/config.YAML"></a>
+
+### load-grunt-config-files/config.YAML : <code>Array.&lt;string&gt;</code>
+> The extensions of the files that Grunt reads as YAML.
 
 
 <br><a name="module_load-grunt-config-files/config.findFiles"></a>
@@ -66,7 +73,9 @@
 
 ### load-grunt-config-files/config.loadTask(file, grunt, options) ⇒ <code>Object</code>
 > Loads one task configuration. If the file exports a function, it is called
->  with `grunt` and `options`, and its result is the configuration.
+>  with `grunt` and `options`, and its result is the configuration. Grunt
+>  reads YAML files (`grunt.file.readYAML`), so the package needs no parser of
+>  its own (#7).
 
 **Returns**: <code>Object</code> - The configuration of the task  
 **Throws**:
@@ -79,7 +88,7 @@
 | Param | Type | Description |
 | --- | --- | --- |
 | file | <code>string</code> | The absolute path of the file |
-| grunt | <code>grunt</code> | The Grunt runtime instance; passed on unchanged |
+| grunt | <code>grunt</code> | The Grunt runtime instance; passed on unchanged,                            and needed for YAML files |
 | options | <code>Object</code> | The data and package.json; passed on unchanged |
 
 

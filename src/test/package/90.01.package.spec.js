@@ -12,13 +12,14 @@
  *  - the installed package: only lib/index.js, without dependencies
  *  - the peer dependency: resolved inside the empty project, in the version of
  *    the stage
- *  - the README examples: Gruntfile.js, config/grunt/clean.js and
- *    config/grunt/copy.json
+ *  - the README examples: Gruntfile.js, config/grunt/clean.js,
+ *    config/grunt/copy.json and config/grunt/mkdir.yml
  *  - a broken task configuration, with its message
  *
  *//*
  *  Issues:
  *  - #1 feat: load the grunt configuration from one file per task
+ *  - #7 feat: load task configurations from YAML files
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -80,14 +81,16 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
         expect( file.startsWith( path.join( modules, "grunt" ) + path.sep )).to.be( true );
         expect( versionOf( modules, "grunt" )).to.be( expected );
     });
-    it( "The examples of the README should clean and copy", function () {
-        // clean.js has to remove this file, copy.json has to write consumer.md
+    it( "The examples of the README should clean, create a folder and copy (#1, #7)", function () {
+        // clean.js has to remove this file, mkdir.yml has to create docs/, copy.json has to write consumer.md
         fs.mkdirSync( path.join( cwd, "build" ), { recursive: true });
         fs.writeFileSync( path.join( cwd, "build", "old.txt" ), "old" );
         const result = runGrunt( cwd );
         expect( result.output ).to.contain( "Done." );
         expect( result.status ).to.be( 0 );
-        expect( fs.readdirSync( path.join( cwd, "build" ))).to.eql([ "consumer.md" ]);
+        expect( result.output ).to.contain( "Creating \"build/docs\"...OK" );
+        expect( fs.readdirSync( path.join( cwd, "build" ))).to.eql([ "docs" ]);
+        expect( fs.readdirSync( path.join( cwd, "build", "docs" ))).to.eql([ "consumer.md" ]);
     });
     it( "A broken task configuration should fail and be named", function () {
         fs.writeFileSync( broken, "{" );

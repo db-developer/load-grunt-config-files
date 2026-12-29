@@ -59,6 +59,15 @@ describe( "90.00.index.spec.js", function () {
         loadConfigFiles( grunt, { configPath: constants.VALID, data: { BUILDDIR: "build" }});
         expect( grunt.config.get( "gamma.build.src" )).to.be( `build/${ pkg.name }` );
     });
+    it( "should let Grunt expand templates in a YAML file (#7)", function () {
+        loadConfigFiles( grunt, { configPath: constants.YAML, data: { BUILDDIR: "build" }});
+        expect( grunt.config.get( "delta.build.src" )).to.be( `build/${ pkg.name }` );
+    });
+    it( "should load the example of the README, a .js file that reads a CSON file (#10)", function () {
+        const config = loadConfigFiles( grunt, { configPath: constants.CSON, data: { BUILDDIR: "build" }});
+        expect( config ).to.only.have.keys( "copy", "BUILDDIR", "package" );
+        expect( grunt.config.get( "copy" )).to.eql({ build: { src: "README.md", dest: `build/${ pkg.name }.md` }});
+    });
     it( "should accept a relative path", function () {
         const config = loadConfigFiles( grunt, { configPath: path.relative( process.cwd(), constants.VALID )});
         expect( config ).to.only.have.keys( "alpha", "beta", "gamma", "package" );

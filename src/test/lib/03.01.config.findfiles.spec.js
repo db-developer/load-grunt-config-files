@@ -33,6 +33,10 @@ describe( "03.01.config.findfiles.spec.js - Testing function 'findFiles' of modu
       expect( findFiles( constants.VALID ))
             .to.eql([ "alpha.js", "beta.cjs", "gamma.json" ].map(( file ) => path.join( constants.VALID, file )));
   });
+  it( "should return the .yml and .yaml files (#7)", function () {
+      expect( findFiles( constants.YAML ))
+            .to.eql([ "delta.yml", "epsilon.yaml" ].map(( file ) => path.join( constants.YAML, file )));
+  });
   it( "should return an empty array for an empty folder", function () {
       expect( findFiles( constants.createFolder( "empty" ))).to.eql([ ]);
   });

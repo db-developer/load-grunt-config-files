@@ -12,6 +12,7 @@ All other tools are devDependencies. The package has no `dependencies`.
 ### [Grunt](https://gruntjs.com/)
 
 The package builds the configuration and passes it to `grunt.initConfig()`.
+Grunt also reads the YAML files, with `grunt.file.readYAML()`.
 
 ## Build and test
 
@@ -94,6 +95,11 @@ repository, which does not use its own package (see
 
 Loads the Grunt plugins of this repository. The example of the README uses it
 as well.
+
+### [cson-parser](https://github.com/groupon/cson-parser)
+
+Reads the CSON file in the tests of the README example
+[other formats](../README.md#other-formats). The package does not use it.
 
 ## Feedback
 

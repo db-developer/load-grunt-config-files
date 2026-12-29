@@ -25,6 +25,8 @@ const TMP       = path.resolve( __dirname, "../tmp"       );
 module.exports.VALID   = path.join( TEMPLATES, "config", "valid"   );
 module.exports.INVALID = path.join( TEMPLATES, "config", "invalid" );
 module.exports.TWICE   = path.join( TEMPLATES, "config", "twice"   );
+module.exports.YAML    = path.join( TEMPLATES, "config", "yaml"    );
+module.exports.CSON    = path.join( TEMPLATES, "config", "cson"    );
 
 /** A folder with a package.json. */
 module.exports.PROJECT = path.join( TEMPLATES, "project" );

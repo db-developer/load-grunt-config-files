@@ -1,0 +1,5 @@
+# config/grunt/mkdir.yml
+build:
+  options:
+    create:
+      - "<%= BUILDDIR %>/docs"   # copy.json writes into this folder

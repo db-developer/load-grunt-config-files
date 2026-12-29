@@ -1,6 +1,6 @@
 {
   "build": {
     "src":  "README.md",
-    "dest": "<%= BUILDDIR %>/<%= package.name %>.md"
+    "dest": "<%= BUILDDIR %>/docs/<%= package.name %>.md"
   }
 }

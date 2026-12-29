@@ -16,6 +16,7 @@
 
 const path      = require( "node:path" );
 const expect    = require( "expect.js" );
+const grunt     = require( "grunt" );
 const constants = require( "./00.00.constants" );
 
 describe( "03.02.config.loadtask.spec.js - Testing function 'loadTask' of module 'lib/config.js' (#1)", function () {
@@ -33,10 +34,10 @@ describe( "03.02.config.loadtask.spec.js - Testing function 'loadTask' of module
     });
   });
   it( "should call an exported function with grunt and options, and return its result", function () {
-      const grunt   = { };
+      const runtime = { };
       const options = { };
-      const { called } = loadTask( path.join( constants.VALID, "alpha.js" ), grunt, options );
-      expect( called.grunt   ).to.be( grunt   );
+      const { called } = loadTask( path.join( constants.VALID, "alpha.js" ), runtime, options );
+      expect( called.grunt   ).to.be( runtime );
       expect( called.options ).to.be( options );
   });
   it( "should return the object of a .cjs file", function () {
@@ -47,13 +48,29 @@ describe( "03.02.config.loadtask.spec.js - Testing function 'loadTask' of module
             .to.eql({ build: { src: "<%= BUILDDIR %>/<%= package.name %>" }});
   });
 
+  it( "should return the object of a .yml and a .yaml file (#7)", function () {
+      expect( loadTask( path.join( constants.YAML, "delta.yml" ), grunt, { }))
+            .to.eql({ build: { src: "<%= BUILDDIR %>/<%= package.name %>" }});
+      expect( loadTask( path.join( constants.YAML, "epsilon.yaml" ), grunt, { }))
+            .to.eql({ build: { src: [ "first", "second" ]}});
+  });
+  [ null, undefined ].forEach(( unset ) => {
+    it( `should throw for a .yml file if 'grunt' is ${ unset }, because Grunt reads it (#7)`, function () {
+        const file = path.join( constants.YAML, "delta.yml" );
+        expect(() => { loadTask( file, unset, { }); }).to.throwException(( error ) => {
+          expect( error.message ).to.contain( `Cannot load the task configuration '${ file }': TypeError: ` );
+        });
+    });
+  });
+
   [
+    [ "broken.yml",   Error,       "Error: Unable to parse "          ],
     [ "broken.json",  SyntaxError, "SyntaxError: "                    ],
     [ "throws.js",    RangeError,  "RangeError: thrown by throws.js"  ]
   ].forEach(([ name, type, text ]) => {
     it( `should throw for ${ name }, name the file and keep the original error in 'cause'`, function () {
         const file = path.join( constants.INVALID, name );
-        expect(() => { loadTask( file, { }, { }); }).to.throwException(( error ) => {
+        expect(() => { loadTask( file, grunt, { }); }).to.throwException(( error ) => {
           expect( error.message ).to.contain( `Cannot load the task configuration '${ file }': ${ text }` );
           expect( error.cause   ).to.be.a( type );
         });
@@ -61,12 +78,13 @@ describe( "03.02.config.loadtask.spec.js - Testing function 'loadTask' of module
   });
   [
     [ "array.json",   "[ 'build' ]" ],
+    [ "empty.yaml",   "null"        ],
     [ "nothing.js",   "undefined"   ],
     [ "promise.js",   "Promise { {} }" ]
   ].forEach(([ name, text ]) => {
     it( `should throw a TypeError for ${ name }, which gives ${ text }`, function () {
         const file = path.join( constants.INVALID, name );
-        expect(() => { loadTask( file, { }, { }); }).to.throwException(( error ) => {
+        expect(() => { loadTask( file, grunt, { }); }).to.throwException(( error ) => {
           expect( error ).to.be.a( TypeError );
           expect( error.message ).to.be( `Invalid task configuration '${ file }': expected an object, ` +
                                          `or a function that returns an object, got ${ text }` );

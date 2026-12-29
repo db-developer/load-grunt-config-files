@@ -30,6 +30,17 @@ This file records every change that affects users of the package, including chan
 
 - No security fixes yet
 
+## [1.1.0] - \<date\>
+
+### Added
+
+- Task configurations can be YAML files. `.yml` and `.yaml` files in the
+  folder `configPath` are loaded like `.json` files; before, they were
+  ignored. Grunt itself reads them, so the package still has no
+  dependencies (#7)
+- The README, section "Other formats", shows how a `.js` file reads a format
+  the package does not know, with a CSON file as the example (#10)
+
 ## [1.0.0] - 2026-12-29
 
 ### Added
