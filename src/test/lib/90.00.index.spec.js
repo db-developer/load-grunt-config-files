@@ -72,6 +72,30 @@ describe( "90.00.index.spec.js", function () {
         const config = loadConfigFiles( grunt, { configPath: path.relative( process.cwd(), constants.VALID )});
         expect( config ).to.only.have.keys( "alpha", "beta", "gamma", "package" );
     });
+    it( "should name all unknown options in one message, and ignore them (#26)", function () {
+        const before = [ grunt.fail.errorcount, grunt.fail.warncount ];
+        let   config;
+        const output = constants.outputOf( grunt, () => {
+          config = loadConfigFiles( grunt, { configPath: constants.YAML, date: { BUILDDIR: "build" }, init: false });
+        });
+        expect( output ).to.be( "Warning: load-grunt-config-files ignores options that it does not know: 'date', 'init'. Check their spelling.\n" );
+        expect( config ).to.only.have.keys( "delta", "epsilon", "package" );
+        expect( grunt.config.data ).to.be( config );
+        expect( [ grunt.fail.errorcount, grunt.fail.warncount ]).to.eql( before );
+    });
+    it( "should name an unknown option also if the default folder does not exist (#26)", function () {
+        let   error;
+        const output = constants.outputOf( grunt, () => {
+          error = constants.getError(() => { loadConfigFiles( grunt, { configpath: constants.VALID }); });
+        });
+        expect( output ).to.contain( "'configpath'" );
+        expect( error.message ).to.contain( "Cannot read the folder" );
+    });
+    it( "should print nothing if all options are known, whatever 'data' contains (#26)", function () {
+        expect( constants.outputOf( grunt, () => {
+          loadConfigFiles( grunt, { configPath: constants.YAML, data: { init: false, unknown: 1 }, init: undefined });
+        })).to.be( "" );
+    });
     it( "should not change the configuration of Grunt if a file fails", function () {
         const before = grunt.config.data;
         const error  = constants.getError(() => { loadConfigFiles( grunt, { configPath: constants.INVALID }); });

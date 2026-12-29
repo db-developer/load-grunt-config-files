@@ -23,7 +23,8 @@ const options   = require( "./options" );
 /**
  *  Loads the Grunt configuration from a folder with one file per task, and
  *  initializes Grunt with it (`grunt.initConfig`). It does not load any
- *  plugins.
+ *  plugins. Options that the package does not know are ignored; one message
+ *  names all of them (#26).
  *
  *  @alias   module:load-grunt-config-files
  *  @param   {grunt}  grunt              The Grunt runtime instance
@@ -43,7 +44,12 @@ const options   = require( "./options" );
  *                                       is `null` or `undefined`
  */
 module.exports = function loadConfigFiles( grunt, opts ) {
-  const result = config.createConfig( grunt, options.toOptions( opts ));
+  const checked = options.toOptions( opts );
+  const unknown = options.getUnknownOptions( opts ).map(( name ) => `'${ name }'` );
+  if ( unknown.length > 0 ) {
+       grunt.log.writeln( `Warning: load-grunt-config-files ignores options that it does not know: ${ unknown.join( ", " )}. Check their spelling.` );
+  }
+  const result  = config.createConfig( grunt, checked );
   grunt.initConfig( result );
   return result;
 };

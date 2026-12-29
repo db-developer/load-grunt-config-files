@@ -302,6 +302,22 @@ can have the same name.
 **Reason:** With a merge, the result depends on the order of the files, and no
 file shows the whole configuration.
 
+### Unknown options are named and ignored
+
+**Context:** An option with a typing error, or an option that only
+`load-grunt-config` has, changes nothing. The wrong folder is read, or values
+are missing in the configurations.
+
+**Decision:** One message names all options that the package does not know. The
+call goes on without them. An option that is `null` or `undefined` counts as
+not set and is not named. The names of the values in `data` are not checked.
+
+**Reason:** No normal flow decides about an unknown option, so nobody would
+notice it. An error would stop Gruntfiles that work today.
+
+**Consequences:** The message is printed on every start of Grunt until the
+option is removed. An invalid value of a known option is still an error.
+
 ### The CI skips the tests if a change cannot affect them
 
 **Context:** `master` requires the check `test (24.x)` for every pull

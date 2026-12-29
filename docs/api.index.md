@@ -15,6 +15,7 @@
     * [.DEFAULTPATH](api.md/options.md#module_load-grunt-config-files/options.DEFAULTPATH) : <code>string</code>
     * [.toObject([value], name)](api.md/options.md#module_load-grunt-config-files/options.toObject) ⇒ <code>Object</code>
     * [.toPath([value])](api.md/options.md#module_load-grunt-config-files/options.toPath) ⇒ <code>string</code>
+    * [.getUnknownOptions([options])](api.md/options.md#module_load-grunt-config-files/options.getUnknownOptions) ⇒ <code>Array.&lt;string&gt;</code>
     * [.toOptions([options])](api.md/options.md#module_load-grunt-config-files/options.toOptions) ⇒ <code>Object</code>
 * [load-grunt-config-files/utils](api.md/utils.md#module_load-grunt-config-files/utils)
     * [.invalid(path, expected, value)](api.md/utils.md#module_load-grunt-config-files/utils.invalid) ⇒ <code>TypeError</code>

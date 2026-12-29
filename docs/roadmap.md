@@ -29,15 +29,26 @@ options `configPath` and `data`.
 
 ## Planned releases
 
-None yet.
-
 The README, section [versioning](../README.md#versioning), defines what a
 major, a minor and a patch release may change. Patch releases are not
 planned: they follow when a bug is fixed.
 
+| Version | Kind | Topic | State |
+| --- | --- | --- | --- |
+| 1.2.0 | minor | Unknown options | implemented, not released |
+
 <!-- volatile begin: legend of the marks; check it on every update, do not copy it unchanged -->
 
+📦 implemented, waiting for the release
+
 <!-- volatile end -->
+
+### 1.2.0: unknown options
+
+- 📦 **A message names options that the package does not know.** A typing error
+  such as `configpath`, or the option `init` of `load-grunt-config`, no longer
+  goes unnoticed. The options are still ignored, and no call fails because of
+  them ([#26](https://github.com/db-developer/load-grunt-config-files/issues/26)).
 
 ## Known limits
 

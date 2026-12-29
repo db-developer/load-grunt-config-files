@@ -161,6 +161,8 @@ these points:
 - For `load-grunt-config`, a file such as `release-tasks.js` holds the target
   `release` of several tasks. This package reads one file per task: move each
   target into the file of its task.
+- Other options of `load-grunt-config`, e.g. `init`, `jitGrunt` or
+  `overridePath`, are ignored, and a message names them.
 - Mistakes that were accepted before now fail, see
   [errors](#errors).
 
@@ -176,8 +178,10 @@ const config = require( "load-grunt-config-files" )( grunt, options );
 | `data` | an object | `{ }` | Values for the task configurations. The object is not changed. |
 
 `undefined` and `null` count as not set, also for `options` itself. Options
-the package does not know are ignored. The call returns the configuration
-that it passed to `grunt.initConfig()`.
+the package does not know are ignored; one message names all of them, so that
+you notice a typing error. The names of the values in `data` are up to you and
+are not checked. The call returns the configuration that it passed to
+`grunt.initConfig()`.
 
 ### Files
 
@@ -255,7 +259,7 @@ The public interface of `load-grunt-config-files` is:
 Not part of the public interface:
 
 - the modules in `src/lib/` and the API documentation generated from them
-- the wording of the error messages
+- the wording of the messages
 
 Changes are classified as follows:
 

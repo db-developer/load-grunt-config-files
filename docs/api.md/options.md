@@ -11,6 +11,7 @@
     * [.DEFAULTPATH](#module_load-grunt-config-files/options.DEFAULTPATH) : <code>string</code>
     * [.toObject([value], name)](#module_load-grunt-config-files/options.toObject) ⇒ <code>Object</code>
     * [.toPath([value])](#module_load-grunt-config-files/options.toPath) ⇒ <code>string</code>
+    * [.getUnknownOptions([options])](#module_load-grunt-config-files/options.getUnknownOptions) ⇒ <code>Array.&lt;string&gt;</code>
     * [.toOptions([options])](#module_load-grunt-config-files/options.toOptions) ⇒ <code>Object</code>
 
 
@@ -55,11 +56,26 @@
 | [value] | <code>string</code> | The value of the option `configPath`; a                               relative path starts at the working directory |
 
 
+<br><a name="module_load-grunt-config-files/options.getUnknownOptions"></a>
+
+### load-grunt-config-files/options.getUnknownOptions([options]) ⇒ <code>Array.&lt;string&gt;</code>
+> Returns the names of the options that the package does not know, e.g.
+>  because of a typing error (#26). An option that is not set (`undefined`,
+>  `null`) is left out.
+
+**Returns**: <code>Array.&lt;string&gt;</code> - The names; empty if `options` is `null` or
+                                    `undefined`  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| [options] | <code>Object</code> | The options of the caller |
+
+
 <br><a name="module_load-grunt-config-files/options.toOptions"></a>
 
 ### load-grunt-config-files/options.toOptions([options]) ⇒ <code>Object</code>
-> Returns the checked options with their defaults. Unknown options are
->  ignored.
+> Returns the checked options with their defaults. Unknown options are left
+>  out, see `getUnknownOptions`.
 
 **Returns**: <code>Object</code> - The absolute path of the
                                            folder and the data  
