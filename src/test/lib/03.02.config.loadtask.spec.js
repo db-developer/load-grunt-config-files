@@ -1,0 +1,84 @@
+/**
+ *  src/test/lib/03.02.config.loadtask.spec.js: load-grunt-config-files
+ *
+ *  Tests for function loadTask of lib/config.js
+ *
+ *//*
+ *  © 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ */
+"use strict";
+
+const path      = require( "node:path" );
+const expect    = require( "expect.js" );
+const constants = require( "./00.00.constants" );
+
+describe( "03.02.config.loadtask.spec.js - Testing function 'loadTask' of module 'lib/config.js' (#1)", function () {
+  const { loadTask } = require( "../../lib/config" );
+
+  [ null, undefined ].forEach(( unset ) => {
+    it( `should throw if 'file' is ${ unset }`, function () {
+        expect(() => { loadTask( unset, { }, { }); }).to.throwException(( error ) => {
+          expect( error.message ).to.contain( `Cannot load the task configuration '${ unset }'` );
+        });
+    });
+    it( `should pass 'grunt' and 'options' on unchanged if they are ${ unset }`, function () {
+        expect( loadTask( path.join( constants.VALID, "alpha.js" ), unset, unset ))
+              .to.eql({ called: { grunt: unset, options: unset }});
+    });
+  });
+  it( "should call an exported function with grunt and options, and return its result", function () {
+      const grunt   = { };
+      const options = { };
+      const { called } = loadTask( path.join( constants.VALID, "alpha.js" ), grunt, options );
+      expect( called.grunt   ).to.be( grunt   );
+      expect( called.options ).to.be( options );
+  });
+  it( "should return the object of a .cjs file", function () {
+      expect( loadTask( path.join( constants.VALID, "beta.cjs" ), { }, { })).to.eql({ build: { src: [ "beta" ]}});
+  });
+  it( "should return the object of a .json file", function () {
+      expect( loadTask( path.join( constants.VALID, "gamma.json" ), { }, { }))
+            .to.eql({ build: { src: "<%= BUILDDIR %>/<%= package.name %>" }});
+  });
+
+  [
+    [ "broken.json",  SyntaxError, "SyntaxError: "                    ],
+    [ "throws.js",    RangeError,  "RangeError: thrown by throws.js"  ]
+  ].forEach(([ name, type, text ]) => {
+    it( `should throw for ${ name }, name the file and keep the original error in 'cause'`, function () {
+        const file = path.join( constants.INVALID, name );
+        expect(() => { loadTask( file, { }, { }); }).to.throwException(( error ) => {
+          expect( error.message ).to.contain( `Cannot load the task configuration '${ file }': ${ text }` );
+          expect( error.cause   ).to.be.a( type );
+        });
+    });
+  });
+  [
+    [ "array.json",   "[ 'build' ]" ],
+    [ "nothing.js",   "undefined"   ],
+    [ "promise.js",   "Promise { {} }" ]
+  ].forEach(([ name, text ]) => {
+    it( `should throw a TypeError for ${ name }, which gives ${ text }`, function () {
+        const file = path.join( constants.INVALID, name );
+        expect(() => { loadTask( file, { }, { }); }).to.throwException(( error ) => {
+          expect( error ).to.be.a( TypeError );
+          expect( error.message ).to.be( `Invalid task configuration '${ file }': expected an object, ` +
+                                         `or a function that returns an object, got ${ text }` );
+        });
+    });
+  });
+  it( "should throw a TypeError for an ES module", function () {
+      const folder = constants.createFolder( "esm", { "package.json": "{ \"type\": \"module\" }",
+                                                      "alpha.js":     "export default { build: { }};\n" });
+      expect(() => { loadTask( path.join( folder, "alpha.js" ), { }, { }); }).to.throwException(( error ) => {
+        expect( error ).to.be.a( TypeError );
+        expect( error.message ).to.contain( "expected an object, or a function that returns an object, got [Module" );
+      });
+  });
+});
