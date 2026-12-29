@@ -64,8 +64,8 @@ config/grunt/mkdir.yml
 ```
 
 The Gruntfile loads the folder `config/grunt/`. The plugins are loaded by
-[load-grunt-tasks](https://www.npmjs.com/package/load-grunt-tasks) here;
-`grunt.loadNpmTasks()` works as well.
+[load-grunt-plugin-tasks](https://www.npmjs.com/package/load-grunt-plugin-tasks)
+here; `grunt.loadNpmTasks()` works as well.
 
 ```javascript
 // Gruntfile.js
@@ -76,7 +76,7 @@ module.exports = function( grunt ) {
     configPath: path.join( __dirname, "config", "grunt" ),
     data:       { BUILDDIR: "build" }
   });
-  require( "load-grunt-tasks" )( grunt );
+  require( "load-grunt-plugin-tasks" )( grunt );
 
   grunt.registerTask( "default", [ "clean", "mkdir", "copy" ]);
 };
@@ -153,7 +153,7 @@ If your Gruntfile calls
 things:
 
 - `load-grunt-config` also loads the plugins, this package does not. Call
-  `load-grunt-tasks` or `grunt.loadNpmTasks()` in the Gruntfile.
+  `load-grunt-plugin-tasks` or `grunt.loadNpmTasks()` in the Gruntfile.
 - Mistakes that were accepted before now fail, see
   [errors](#errors).
 
@@ -210,7 +210,7 @@ An empty folder is no error. If another error is the reason, `cause` holds it.
 To avoid misunderstandings, `load-grunt-config-files` intentionally does
 **not**:
 
-- load plugins (use `load-grunt-tasks` or `grunt.loadNpmTasks()`)
+- load plugins (use `load-grunt-plugin-tasks` or `grunt.loadNpmTasks()`)
 - register tasks or aliases (use `grunt.registerTask()`); a file `aliases.js`
   has no special meaning
 - merge several folders or several files of one task

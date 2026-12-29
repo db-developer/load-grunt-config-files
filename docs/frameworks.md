@@ -91,7 +91,7 @@ Loads the task configurations in `.config/grunt/` for the Gruntfile of this
 repository, which does not use its own package (see
 [design decisions](design-decisions.md#addendum-decisions-of-this-project)).
 
-### [load-grunt-tasks](https://github.com/sindresorhus/load-grunt-tasks)
+### [load-grunt-plugin-tasks](https://github.com/db-developer/load-grunt-plugin-tasks)
 
 Loads the Grunt plugins of this repository. The example of the README uses it
 as well.

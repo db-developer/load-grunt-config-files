@@ -11,7 +11,7 @@
  */
 
 // the packages of the examples; all of them are devDependencies
-const EXAMPLES = [ "grunt-contrib-clean", "grunt-contrib-copy", "grunt-mkdir", "load-grunt-tasks" ];
+const EXAMPLES = [ "grunt-contrib-clean", "grunt-contrib-copy", "grunt-mkdir", "load-grunt-plugin-tasks" ];
 
 module.exports = function ( grunt, options ) {
   const { CURRENT, INSTALL, LOWEST } = options.STRINGS;
