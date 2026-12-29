@@ -48,6 +48,7 @@ planned: they follow when a bug is fixed.
   calls one function with the folder of the task configurations and the
   values they share
   ([#1](https://github.com/db-developer/load-grunt-config-files/issues/1)).
+
 ## Known limits
 
 - Task configurations are CommonJS modules or JSON files. ES modules are
