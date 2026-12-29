@@ -13,6 +13,8 @@
  *//*
  *  Issues:
  *  - #1 feat: load the grunt configuration from one file per task
+ *  - #7 feat: load task configurations from YAML files
+ *  - #10 docs: show how to read other formats such as CSON
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -31,15 +33,23 @@ const expect     = require( "expect.js" );
 const ROOT       = path.resolve( __dirname, "../../.." );
 const README     = fs.readFileSync( path.join( ROOT, "README.md" ), "utf8" );
 
-/** The empty project of 'grunt test_package': its files are the copies of the examples, and are run there. */
+/**
+ *  The empty project of 'grunt test_package': its files are the copies of the examples, and are run there.
+ *  The copies of the CSON example are run by 90.00.index.spec.js.
+ */
 const PROJECT    = "src/test/templates/package";
-const COPYFILES  = [ "Gruntfile.js", "config/grunt/clean.js", "config/grunt/copy.json" ]
-                   .map(( file ) => `${ PROJECT }/${ file }` );
+const COPYFILES  = [ ...[ "Gruntfile.js", "config/grunt/clean.js", "config/grunt/copy.json", "config/grunt/mkdir.yml" ]
+                          .map(( file ) => `${ PROJECT }/${ file }` ),
+                     "src/test/templates/config/cson/copy.js",
+                     "src/test/templates/config/cson/copy.cson" ];
+
+/** The languages in which the indentation is part of the code. */
+const INDENTED   = [ "yaml", "coffeescript" ];
 
 /** The blocks without a tested copy; each entry has to match exactly one block. */
 const EXCEPTIONS = [
   { language: "bash",       code: "npm install --save-dev load-grunt-config-files", reason: "installation" },
-  { language: "text",       code: "Gruntfile.js\npackage.json\nconfig/grunt/clean.js\nconfig/grunt/copy.json",
+  { language: "text",       code: "Gruntfile.js\npackage.json\nconfig/grunt/clean.js\nconfig/grunt/copy.json\nconfig/grunt/mkdir.yml",
                             reason: "a list of files; a test below checks that they exist" },
   { language: "javascript", code: "const config = require( \"load-grunt-config-files\" )( grunt, options );",
                             reason: "the signature, not an example" }
@@ -56,6 +66,21 @@ function normalize( code ) {
   return code.replace( /("(?:[^"\\\n]|\\.)*"|`[^`\n]*`)|\/\/.*|\s+/g, ( match, string ) => string ?? "" );
 }
 
+/** Returns code with LF as line endings and without white space at its start and end; indentation and comments stay. */
+function exact( code ) {
+  return code.replaceAll( "\r\n", "\n" ).trim();
+}
+
+/** Returns the code of a block in the form that is compared with the copies. */
+function comparable({ language, code }) {
+  return INDENTED.includes( language ) ? exact( code ) : normalize( code );
+}
+
+/** Returns the texts of files in both forms. */
+function toCopies( texts ) {
+  return texts.flatMap(( text ) => [ normalize( text ), exact( text ) ]);
+}
+
 /** Tells whether an exception stands for a block. */
 function isException( exception, block ) {
   return exception.language === block.language && exception.code === block.code.trim();
@@ -66,7 +91,7 @@ function findProblems( markdown, copies, exceptions ) {
   const blocks = getBlocks( markdown );
   return [
     ...blocks.filter(( block ) => ! exceptions.some(( exception ) => isException( exception, block )))
-             .filter(( block ) => ! copies.some(( copy ) => copy.includes( normalize( block.code ))))
+             .filter(( block ) => ! copies.some(( copy ) => copy.includes( comparable( block ))))
              .map(( block ) => `README.md:${ block.line } (${ block.language }) differs from its tested copy` ),
     ...exceptions.filter(( exception ) => blocks.filter(( block ) => isException( exception, block )).length !== 1 )
                  .map(( exception ) => `the exception '${ exception.code }' does not match exactly one block` )
@@ -74,7 +99,7 @@ function findProblems( markdown, copies, exceptions ) {
 }
 
 describe( "00.04.readme.spec.js", () => {
-  const copies   = COPYFILES.map(( file ) => normalize( fs.readFileSync( path.join( ROOT, file ), "utf8" )));
+  const copies   = toCopies( COPYFILES.map(( file ) => fs.readFileSync( path.join( ROOT, file ), "utf8" )));
   const examples = getBlocks( README ).filter(( block ) =>
     ! EXCEPTIONS.some(( exception ) => isException( exception, block )));
 
@@ -97,13 +122,13 @@ describe( "00.04.readme.spec.js", () => {
       const message = `README.md:${ line } (${ language }) differs from its tested copy`;
 
       it( `should report the example in line ${ line }, if it is changed`, () => {
-          const changed = README.replace( code, () => code.replace( /[({]/, "$&changed" ));
+          const changed = README.replace( code, () => code.replace( /[({:]/, "$&changed" ));
           expect( changed ).not.to.be( README );
           expect( findProblems( changed, copies, EXCEPTIONS )).to.eql([ message ]);
       });
       it( `should report the example in line ${ line }, if its copy is changed`, () => {
-          const example = normalize( code );
-          const changed = copies.map(( copy ) => copy.replaceAll( example, () => example.replace( /[({]/, "$&changed" )));
+          const example = comparable({ language, code });
+          const changed = copies.map(( copy ) => copy.replaceAll( example, () => example.replace( /[({:]/, "$&changed" )));
           expect( findProblems( README, changed, EXCEPTIONS )).to.contain( message );
       });
     });
@@ -137,6 +162,23 @@ describe( "00.04.readme.spec.js", () => {
     it( "should report a command that is changed, and its exception", () => {
         expect( findProblems( block.replace( "run", "run --all" ), [ ], [ exception ]))
           .to.eql([ "README.md:1 (bash) differs from its tested copy", outdated ]);
+    });
+  });
+
+  describe( "Testing the languages in which the indentation counts (#7)", () => {
+    const copy = "# c\na:\n  b: 1\n";
+
+    INDENTED.forEach(( language ) => {
+      [
+        [ "accept the same code, with CRLF as line endings", "# c\r\na:\r\n  b: 1\r\n", 0 ],
+        [ "report another indentation",                      "# c\na:\nb: 1\n",         1 ],
+        [ "report another comment",                          "# d\na:\n  b: 1\n",       1 ]
+      ].forEach(([ title, code, count ]) => {
+        it( `should ${ title } (${ language })`, () => {
+            const markdown = `\`\`\`${ language }\n${ code }\`\`\`\n`;
+            expect( findProblems( markdown, toCopies([ copy ]), [ ])).to.have.length( count );
+        });
+      });
     });
   });
 

@@ -6,6 +6,7 @@
     "grunt": "*",
     "grunt-contrib-clean": "*",
     "grunt-contrib-copy": "*",
+    "grunt-mkdir": "*",
     "load-grunt-config-files": "*",
     "load-grunt-tasks": "*"
   }

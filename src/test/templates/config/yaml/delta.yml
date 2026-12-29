@@ -1,0 +1,3 @@
+# a comment
+build:
+  src: "<%= BUILDDIR %>/<%= package.name %>"

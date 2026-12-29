@@ -25,7 +25,7 @@ It is not a Grunt plugin with a task of its own: your Gruntfile calls it.
 
 ## Features
 
-- **One file per task:** as a `.js`, `.cjs` or `.json` file.
+- **One file per task:** as a `.js`, `.cjs`, `.json`, `.yml` or `.yaml` file.
 - **Shared values:** the option `data` reaches every configuration, as a
   parameter in JavaScript and as a template (`<%= NAME %>`) in every file.
   The content of your `package.json` is always included, as `package`.
@@ -53,13 +53,14 @@ npm install --save-dev load-grunt-config-files
 
 ## Usage
 
-The example has a Gruntfile and two task configurations:
+The example has a Gruntfile and three task configurations:
 
 ```text
 Gruntfile.js
 package.json
 config/grunt/clean.js
 config/grunt/copy.json
+config/grunt/mkdir.yml
 ```
 
 The Gruntfile loads the folder `config/grunt/`. The plugins are loaded by
@@ -77,7 +78,7 @@ module.exports = function( grunt ) {
   });
   require( "load-grunt-tasks" )( grunt );
 
-  grunt.registerTask( "default", [ "clean", "copy" ]);
+  grunt.registerTask( "default", [ "clean", "mkdir", "copy" ]);
 };
 ```
 
@@ -100,17 +101,55 @@ the task runs:
 {
   "build": {
     "src":  "README.md",
-    "dest": "<%= BUILDDIR %>/<%= package.name %>.md"
+    "dest": "<%= BUILDDIR %>/docs/<%= package.name %>.md"
   }
 }
 ```
+
+A YAML file does the same, and can have comments. Put templates in quotes:
+
+```yaml
+# config/grunt/mkdir.yml
+build:
+  options:
+    create:
+      - "<%= BUILDDIR %>/docs"   # copy.json writes into this folder
+```
+
+### Other formats
+
+The package does not read other formats, but a `.js` file can do it: it reads
+the file with a parser of your choice and returns the content. This example
+uses [cson-parser](https://www.npmjs.com/package/cson-parser), which your
+project has to install, for a CSON file:
+
+```javascript
+// config/grunt/copy.js
+const fs   = require( "node:fs"     );
+const path = require( "node:path"   );
+const CSON = require( "cson-parser" );
+
+module.exports = function() {
+  return CSON.parse( fs.readFileSync( path.join( __dirname, "copy.cson" ), "utf8" ));
+};
+```
+
+```coffeescript
+# config/grunt/copy.cson
+build:
+  src:  "README.md"
+  dest: "<%= BUILDDIR %>/<%= package.name %>.md"
+```
+
+The CSON file can be in the same folder, because the package ignores its
+extension.
 
 ### Coming from load-grunt-config
 
 If your Gruntfile calls
 [load-grunt-config](https://www.npmjs.com/package/load-grunt-config) with
-`configPath` and `data` only, and your configurations are `.js` or `.json`
-files, change the name of the package in the `require` call. Then check two
+`configPath` and `data` only, and your configurations are `.js`,
+`.json` or YAML files, change the name of the package in the `require` call. Then check two
 things:
 
 - `load-grunt-config` also loads the plugins, this package does not. Call
@@ -135,11 +174,12 @@ that it passed to `grunt.initConfig()`.
 
 ### Files
 
-- Files with the extensions `.js`, `.cjs` and `.json` are loaded, in the
-  order of their names. Other files, hidden files (their names start with a
+- Files with the extensions `.js`, `.cjs`, `.json`, `.yml` and `.yaml` are
+  loaded, in the order of their names. Other files, hidden files (their names start with a
   dot) and subfolders are ignored.
 - JavaScript files are loaded with `require`. They are CommonJS modules; in
   a package with `"type": "module"`, name them `.cjs`.
+- YAML files are read by Grunt itself, with `grunt.file.readYAML()`.
 - A function is called with `( grunt, options )`. `options` holds the values
   of `data` and `package`, the content of the `package.json` in the working
   directory. An entry `package` in `data` takes precedence.
@@ -174,7 +214,7 @@ To avoid misunderstandings, `load-grunt-config-files` intentionally does
 - register tasks or aliases (use `grunt.registerTask()`); a file `aliases.js`
   has no special meaning
 - merge several folders or several files of one task
-- read other formats such as YAML, CSON or CoffeeScript
+- read other formats such as CSON or CoffeeScript (see [other formats](#other-formats))
 
 ## Documentation & Resources
 

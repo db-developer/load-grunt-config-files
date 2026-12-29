@@ -1,0 +1,4 @@
+# config/grunt/copy.cson
+build:
+  src:  "README.md"
+  dest: "<%= BUILDDIR %>/<%= package.name %>.md"

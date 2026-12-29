@@ -6,6 +6,7 @@
     * [module.exports(grunt, [opts])](api.md/index.md#exp_module_load-grunt-config-files--module.exports) ⇒ <code>Object</code> ⏏
 * [load-grunt-config-files/config](api.md/config.md#module_load-grunt-config-files/config)
     * [.EXTENSIONS](api.md/config.md#module_load-grunt-config-files/config.EXTENSIONS) : <code>Array.&lt;string&gt;</code>
+    * [.YAML](api.md/config.md#module_load-grunt-config-files/config.YAML) : <code>Array.&lt;string&gt;</code>
     * [.findFiles(folder)](api.md/config.md#module_load-grunt-config-files/config.findFiles) ⇒ <code>Array.&lt;string&gt;</code>
     * [.loadPackage(folder)](api.md/config.md#module_load-grunt-config-files/config.loadPackage) ⇒ <code>Object</code>
     * [.loadTask(file, grunt, options)](api.md/config.md#module_load-grunt-config-files/config.loadTask) ⇒ <code>Object</code>
