@@ -32,22 +32,11 @@ The README, section [versioning](../README.md#versioning), defines what a
 major, a minor and a patch release may change. Patch releases are not
 planned: they follow when a bug is fixed.
 
-| Version | Kind | Topic | State |
-| --- | --- | --- | --- |
-| 1.0.0 | major | First release | implemented, not released |
+None yet.
 
 <!-- volatile begin: legend of the marks; check it on every update, do not copy it unchanged -->
 
-📦 implemented, waiting for the release
-
 <!-- volatile end -->
-
-### 1.0.0: first release
-
-- 📦 **Load the Grunt configuration from one file per task.** The Gruntfile
-  calls one function with the folder of the task configurations and the
-  values they share
-  ([#1](https://github.com/db-developer/load-grunt-config-files/issues/1)).
 
 ## Known limits
 
