@@ -29,26 +29,15 @@ options `configPath` and `data`.
 
 ## Planned releases
 
+None yet.
+
 The README, section [versioning](../README.md#versioning), defines what a
 major, a minor and a patch release may change. Patch releases are not
 planned: they follow when a bug is fixed.
 
-| Version | Kind | Topic | State |
-| --- | --- | --- | --- |
-| 1.1.0 | minor | YAML files | implemented, not released |
-
 <!-- volatile begin: legend of the marks; check it on every update, do not copy it unchanged -->
 
-📦 implemented, waiting for the release
-
 <!-- volatile end -->
-
-### 1.1.0: YAML files
-
-- 📦 **Task configurations can be YAML files.** The extensions `.yml` and
-  `.yaml` are loaded like `.json`. Grunt itself reads them, so the package
-  still has no dependencies
-  ([#7](https://github.com/db-developer/load-grunt-config-files/issues/7)).
 
 ## Known limits
 
